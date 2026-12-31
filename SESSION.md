@@ -4,6 +4,24 @@ Current session state. Update at the end of every turn (see `MEMORY.md`
 standing rules). When a session ends, fold the in-flight items into
 `HANDOVER.md`.
 
+## Session (2026-12-31 — CI remediation round 2)
+
+- Date: 2026-12-31
+- Mode: remediation round 2 (diagnose + fix; nothing merged)
+- Agent: E57 CI remediation lane, round 2
+- Branch: fix/ci-rumqttc-login-2026-12-31, stacked on PR #16's branch
+  (ci/dependabot-split-2026-12-30, head c4bc356 after PR #17 landed)
+- Work: diagnosed PR #16's fresh red run (52955698025) failure by
+  failure — deny = RUSTSEC-2026-0382 under CI's cargo-deny 0.22.3 +
+  live DB; clippy + test = one E0308 in themql-mqtt's lib-test from
+  the rumqttc 0.25 `Login` API change. Both fixed here (see CHANGELOG,
+  BUGS-0006/0007, SECURITY). PR #16 stays draft and Leo-gated.
+- Local validation: fmt / check / clippy workspace-clean; tests
+  411 passed / 1 failed (the one failure is a uid-0 sandbox artefact,
+  not a defect — see CHANGELOG). Deny green under cargo-deny 0.22.3
+  against the live advisory DB (2026-12-31). Held-out: this branch's
+  next CI run.
+
 ## Session (2026-12-31 — CI remediation lane)
 
 - Date: 2026-12-31

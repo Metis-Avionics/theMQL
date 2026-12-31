@@ -4,6 +4,22 @@ Handover notes for the next agent/session. Fold in-flight items from
 `SESSION.md` here when a session ends. Update after every turn (see
 `MEMORY.md` standing rules).
 
+## Handover from: CI remediation lane round 2, 2026-12-31
+
+- PR #16's post-#17 red run (52955698025) is fully attributed:
+  deny = RUSTSEC-2026-0382 (web pki 0.102.8, fifth waiver added);
+  clippy + test = one rumqttc-0.25 `Login` E0308 in a themql-mqtt
+  test. Fixes are on `fix/ci-rumqttc-login-2026-12-31`, stacked on
+  PR #16's branch as a new PR; all four repo gates + deny (0.22.3,
+  live DB) pass locally. The branch's next CI run is the held-out
+  validation — if it goes 9/9, PR #16 is finally a clean Leo decision.
+- PR #16 itself remains draft and Leo-gated: the dependabot config
+  only takes effect on the default branch, so merging it is Leo's
+  call, not the lane's.
+- Lesson recorded in MEMORY.md: validate deny with the cargo-deny
+  version CI installs and the live DB, and compile-gate dependency
+  bumps with `--all-targets`, not `cargo check -p`.
+
 ## Handover from: CI remediation lane, 2026-12-31
 
 - PR #16's cargo-deny failure is reproduced, root-caused (advisory drift

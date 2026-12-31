@@ -359,3 +359,26 @@ change stacked on PR #16's branch:
 Result: `cargo deny check` passes (local advisory DB dated 2026-12-10;
 CI's live DB is the held-out run). `cargo check -p themql-mqtt
 -p themql-desktop` is the compile gate for the rumqttc bump.
+
+## Advisory posture (2026-12-31, round 2) — the held-out run answered
+
+PR #16's next CI run (52955698025) failed `cargo deny` after all, on
+exactly one advisory: RUSTSEC-2026-0382 (rustls-webpki, distrusted
+emSign intermediates). Round 1 had recorded -0382 as carried only by
+the removed rustls 0.22 line; its patched range (>= 0.103.16) covers
+0.102.8 too. The local heal proof did not catch it because it ran
+cargo-deny 0.18.6 against the cached DB — CI installs the current
+cargo-deny (0.22.3) against the live DB, and the verdict differs by
+deny version on the same DB commit and lock.
+
+Disposition: fifth webpki waiver in `deny.toml` (no patched 0.102.x
+exists; blocker is rumqttc's `^0.102` requirement; unblock = a
+rumqttc release requiring rustls-webpki >= 0.103.16). The table in
+the round-1 section above should be read with -0382 added to the
+web pki row's count (five waivers, one unblock condition). Deny
+re-validated green under cargo-deny 0.22.3 against the live advisory
+DB (2026-12-31); `scripts/check-advisory-rationales.sh` confirms all
+ignores current. Exposure note: only rumqttc's own TLS paths reach
+the 0.102.8 copy, and the advisory needs trust anchors that allow the
+distrusted intermediates — default trust stores are not configured
+with emSign anchors by us.

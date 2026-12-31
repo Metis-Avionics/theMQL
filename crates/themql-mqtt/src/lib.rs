@@ -903,9 +903,11 @@ mod tests {
         let cfg =
             RumqttcConfig::new("broker.local", 1883, "themql-1").with_credentials("admin", "pass");
         let opts = cfg.to_mqtt_options();
-        let (u, p) = opts.credentials().unwrap_or((String::new(), String::new()));
-        assert_eq!(u, "admin");
-        assert_eq!(p, "pass");
+        let login = opts
+            .credentials()
+            .expect("credentials were set on the config");
+        assert_eq!(login.username, "admin");
+        assert_eq!(login.password, "pass");
     }
 
     #[test]

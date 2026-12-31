@@ -81,12 +81,13 @@ ignore = [
     # ---------------------------------------------------------------------
     # rustls-webpki 0.102.8 — BLOCKED UPSTREAM, not a reachability question.
     #
-    # Four advisories live in the 0.102.x line:
+    # Five advisories live in the 0.102.x line:
     #   RUSTSEC-2026-0049  CRL Distribution Point matching
     #   RUSTSEC-2026-0098  URI name constraints
     #   RUSTSEC-2026-0099  wildcard name constraints
     #   RUSTSEC-2026-0104  CRL BIT STRING panic (DoS)
-    # All four are fixed only in >= 0.103.10/12/13. There is NO patched
+    #   RUSTSEC-2026-0382  distrusted (emSign) intermediates accepted
+    # All five are fixed only in >= 0.103.10/12/13/16. There is NO patched
     # 0.102.x: 0.102.8 is the last release on that line, so the fixes were
     # never backported.
     #
@@ -107,14 +108,25 @@ ignore = [
     # the rustls 0.22.4 / tokio-rustls 0.25.0 line from the lock (that
     # line carried RUSTSEC-2026-0346, -0349 and -0382), but rumqttc
     # 0.25.1 still depends on rustls-webpki ^0.102 directly, so 0.102.8
-    # remains locked and these four ignores still apply.
+    # remains locked and these ignores still apply.
     #
-    # UNBLOCK CONDITION: a rumqttc release requiring rustls-webpki >= 0.103.13.
+    # 2026-12-31 (CI remediation round 2): RUSTSEC-2026-0382 added.
+    # Round 1 recorded -0382 as carried by the removed rustls 0.22 line
+    # only, but the advisory's patched ranges (>= 0.103.16) cover the
+    # whole pre-0.103 line, 0.102.8 included. The heal was validated
+    # locally with cargo-deny 0.18.6 against the cached 2026-12-10 DB,
+    # which does not flag it; CI installs the current cargo-deny
+    # (0.22.3) against the live DB, which does — same DB commit
+    # (6aaad571b, 2026-12-31), same lock, different verdict by deny
+    # version. CI run 52955698025's cargo-deny failure is this advisory.
+    #
+    # UNBLOCK CONDITION: a rumqttc release requiring rustls-webpki >= 0.103.16.
     # Re-check with: scripts/check-advisory-rationales.sh
     "RUSTSEC-2026-0049",
     "RUSTSEC-2026-0098",
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0104",
+    "RUSTSEC-2026-0382",
 
 
     # ---------------------------------------------------------------------

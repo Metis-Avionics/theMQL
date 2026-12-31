@@ -5,6 +5,31 @@ Update after every turn (see `MEMORY.md` standing rules).
 
 ## [Unreleased]
 
+### 2026-12-31 — CI remediation round 2 (stacked on PR #16's branch)
+
+- `themql-mqtt` test compiles against rumqttc 0.25 again: `credentials()`
+  now returns `Option<Login>` (struct with `username`/`password`), not
+  `Option<(String, String)>` — the 0.25 bump in the deny heal broke the
+  lib-test target (E0308), which failed both the CI `cargo clippy
+  --all-targets` and `cargo test` jobs on PR #16 (run 52955698025). The
+  heal's compile gate (`cargo check -p themql-mqtt`) did not cover the
+  test target. One call site fixed; assertions unchanged in intent.
+- Fifth rustls-webpki waiver: RUSTSEC-2026-0382 (distrusted emSign
+  intermediates) also covers the locked 0.102.8 — patched only in
+  >= 0.103.16, no patched 0.102.x exists, same rumqttc blocker. It was
+  the CI `cargo deny` failure on run 52955698025: the round-1 heal was
+  validated with cargo-deny 0.18.6 + the cached 2026-12-10 DB, which
+  does not flag it; CI's cargo-deny 0.22.3 + the live DB does. Deny now
+  green under 0.22.3 against the live DB (2026-12-31).
+- Validation (branch `fix/ci-rumqttc-login-2026-12-31`): fmt clean;
+  `cargo check --workspace` clean; `cargo clippy --workspace
+  --all-targets -- -D warnings` clean; `cargo test --workspace
+  --no-fail-fast` 411 passed / 1 failed — the one failure is
+  `dispatch_telemetry_nonexistent_storage_returns_error`, a sandbox
+  artefact (the local run is uid 0, so sled can create
+  `/nonexistent/path/sled` and the query succeeds; the same test passed
+  in CI at the pre-heal head, whose run is non-root). Not a code defect.
+
 ### 2026-12-31 — cargo-deny heal (CI remediation, stacked on PR #16's branch)
 
 - Full semver-compatible `Cargo.lock` update; `rumqttc` 0.24 -> 0.25
