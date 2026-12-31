@@ -89,6 +89,16 @@ deliberate, not an oversight.
 
 ### Toolchain notes
 
+- **cargo-deny verdicts are version- and DB-sensitive (2026-12-31,
+  BUG-0007)**: CI installs the *current* cargo-deny
+  (`cargo install cargo-deny --locked`) against the *live* advisory
+  DB. A local pass with an older deny (0.18.6) and a cached DB proved
+  nothing about CI: on the same DB commit and lock, 0.18.6 passed
+  where 0.22.3 failed (RUSTSEC-2026-0382). Validate deny the way CI
+  runs it. Likewise, compile-gate dependency bumps with
+  `--all-targets` (or `cargo test`), never `cargo check -p` alone —
+  the rumqttc 0.25 `Login` break hid in the lib-test target
+  (BUG-0006).
 - **rustup-proxy breakage (BUG-0009, open since 2026-09-14)**:
   `rust-toolchain.toml` requests the `miri` component on the
   tracking `stable` channel; current stable no longer ships miri,

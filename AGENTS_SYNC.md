@@ -19,6 +19,18 @@ Update after every turn (see `MEMORY.md` standing rules).
 
 ## Log
 
+### 2026-12-31 — CI remediation round 2 (this repo worked directly; sibling lanes in parallel)
+
+- Subagent(s): two sibling lanes under the same coordinator (theSix
+  PR #10 rebase assessment; directus-rs PR #4 landing assessment) —
+  neither touched this repo.
+- Task: diagnose and fix PR #16's post-heal red run (deny/test/clippy).
+- Outcome: all three failures attributed and fixed on
+  `fix/ci-rumqttc-login-2026-12-31` (BUGS-0006/0007); gates re-run.
+- Files touched: crates/themql-mqtt/src/lib.rs, deny.toml + living docs.
+- Conflicts / overlaps: none.
+- Follow-up: PR #16's next CI run is the held-out validation.
+
 ### 2026-09-14 — no subagents this turn (per-crate READMEs)
 
 Lead agent wrote `crates/*/README.md` (20 files) + `readme =

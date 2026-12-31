@@ -361,6 +361,42 @@ phase that will address them:
   does not, and both this and BUG-0004 were found by accident rather than by
   process.
 
+### BUG-0006: rumqttc 0.25 `Login` API break failed CI clippy + test on PR #16
+
+- Severity: Medium (CI)
+- Status: RESOLVED 2026-12-31 on `fix/ci-rumqttc-login-2026-12-31`
+- Detail: the deny heal's rumqttc 0.24 -> 0.25 bump changed
+  `MqttOptions::credentials()` to return `Option<rumqttc::Login>`
+  (a struct) instead of `Option<(String, String)>`. One test call site
+  in `crates/themql-mqtt/src/lib.rs` still destructured a tuple
+  (E0308 x2), so the lib-test target stopped compiling — failing both
+  the `cargo clippy --all-targets` and `cargo test` jobs on PR #16
+  (run 52955698025; 6/9 green). The heal's compile gate was
+  `cargo check -p themql-mqtt -p themql-desktop`, which never builds
+  the test target — a scoped-check gap, now recorded in MEMORY.md.
+- RESOLVED: test reads `login.username` / `login.password`; clippy and
+  test gates re-run workspace-wide (see CHANGELOG 2026-12-31 round 2).
+
+### BUG-0007: RUSTSEC-2026-0382 covers webpki 0.102.8 — CI deny red against live DB
+
+- Severity: Medium (security posture / CI)
+- Status: RESOLVED 2026-12-31 on `fix/ci-rumqttc-login-2026-12-31`
+  (waiver; underlying exposure upstream-bound)
+- Detail: round 1 recorded RUSTSEC-2026-0382 as carried only by the
+  rustls 0.22 line the rumqttc bump removed. Its patched ranges
+  (>= 0.103.16) in fact cover the whole pre-0.103 line, including the
+  locked rustls-webpki 0.102.8 (rumqttc -> themql-mqtt ->
+  themql-desktop). The heal's local proof used cargo-deny 0.18.6 with
+  the cached 2026-12-10 advisory DB and passed; CI installs the
+  current cargo-deny (0.22.3) against the live DB and failed on this
+  advisory (run 52955698025). Same DB commit, same lock — the verdict
+  differs by deny version.
+- RESOLVED: fifth webpki waiver added to `deny.toml` with the proof
+  that no patched 0.102.x exists and the unblock condition (a rumqttc
+  release requiring rustls-webpki >= 0.103.16); deny green under
+  0.22.3 against the live DB (2026-12-31); rationale script confirms
+  all ignores current.
+
 ### BUG-0001: `ErrorCode` could not express an authorization denial
 
 - Severity: High (fail-closed correctness)
