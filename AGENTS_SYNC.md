@@ -347,3 +347,11 @@ executed by the lead opencode agent directly; no subagents were spawned.
 - Files touched: `crates/themql-core/src/lib.rs`, `crates/themql-core/tests/error_code_wire_contract.rs`, `specs/core.toml`, `Cargo.toml`, living docs
 - Conflicts / overlaps: none
 - Follow-up: DeGoyle `living.toml` still records the themql-core crates.io swap as deferred pending upstream 0.2.0 — 0.2.0 is now in this branch and unblocks that review
+
+## 2026-12-31 — CI remediation lane
+
+- Coordinator: E57 CI remediation subagent. Three survey subagents ran
+  in parallel (mitred/theDAF; theSix/theLiGI/directus-rs;
+  economic-prv/theMQL/seven/org) — read-only GitHub survey, findings in
+  the remediation pack outside this repo. Fix work (this branch) was
+  done by the coordinator directly.

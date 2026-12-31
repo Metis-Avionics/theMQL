@@ -23,6 +23,16 @@ line + date + commit/PR reference when fixed.
 - Follow-up: regression test, spec clarification, etc.
 ```
 
+### BUG-2026-12-31-deny: cargo deny red on fresh CI (advisory drift vs stale lock)
+
+- Found: PR #16 branch CI run 52698184853 (2026-12-30), job cargo deny.
+- Cause: 27 advisory error findings accumulated against the 0.2.0 lock
+  while main CI slept (last main run 2026-10-07).
+- RESOLVED 2026-12-31 on branch fix/ci-deny-heal-2026-12-31 (lock heal +
+  rumqttc 0.25 + 3 unmaintained waivers); local deny green (DB
+  2026-12-10). Held-out validation: next CI run on the branch.
+
+
 ## Open bugs
 
 ### BUG-0009: rust-toolchain.toml `miri` component breaks rustup proxy on tracking stable

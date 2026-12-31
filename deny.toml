@@ -99,9 +99,15 @@ ignore = [
     # So `cargo update` cannot fix this, and a [patch.crates-io] to 0.103.x
     # is rejected by cargo as semver-incompatible (0.102 -> 0.103).
     #
-    # The lock contains BOTH lines: rustls 0.23.45 (better-auth) already
-    # pulls the patched rustls-webpki 0.103.14. Only rumqttc's copy is
+    # The lock contains BOTH lines: rustls 0.23.x (better-auth) already
+    # pulls the patched rustls-webpki 0.103.x. Only rumqttc's copy is
     # affected, and only rumqttc's own TLS paths reach it.
+    #
+    # 2026-12-31 (CI remediation): the rumqttc 0.24 -> 0.25 bump removed
+    # the rustls 0.22.4 / tokio-rustls 0.25.0 line from the lock (that
+    # line carried RUSTSEC-2026-0346, -0349 and -0382), but rumqttc
+    # 0.25.1 still depends on rustls-webpki ^0.102 directly, so 0.102.8
+    # remains locked and these four ignores still apply.
     #
     # UNBLOCK CONDITION: a rumqttc release requiring rustls-webpki >= 0.103.13.
     # Re-check with: scripts/check-advisory-rationales.sh
@@ -109,6 +115,24 @@ ignore = [
     "RUSTSEC-2026-0098",
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0104",
+
+
+    # ---------------------------------------------------------------------
+    # Unmaintained, no safe upgrade exists — the advisory itself says so.
+    # Added 2026-12-31 (CI remediation) after the semver-compatible lock
+    # update cleared every fixable advisory on this branch (27 error
+    # findings -> these 3). Each is upstream-bound:
+    #   RUSTSEC-2026-0543 chrono 0.4.46 — via better-auth 0.10 (and
+    #     polars-time). UNBLOCK: better-auth/polars move to jiff or time,
+    #     or chrono maintenance resumes.
+    #   RUSTSEC-2026-0555 chrono-tz 0.10.4 — via polars-arrow 0.55.2 only.
+    #     UNBLOCK: a polars release that drops chrono-tz.
+    #   RUSTSEC-2024-0449 unsafe-libyaml 0.2.11 — via serde_yaml 0.9.34
+    #     via better-auth 0.10. UNBLOCK: better-auth drops serde_yaml.
+    # Re-check with: scripts/check-advisory-rationales.sh
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0555",
+    "RUSTSEC-2024-0449",
 
     # ---------------------------------------------------------------------
     # jsonwebtoken 9.3.1 — type confusion in nbf/exp validation, which can
