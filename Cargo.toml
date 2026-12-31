@@ -97,7 +97,7 @@ static_cell = "2"
 # HTTP / MQTT
 axum = "0.8"
 async-graphql-axum = "8.0.0-rc.5"
-rumqttc = "0.24"
+rumqttc = "0.25"
 futures-util = "0.3"
 
 # Auth

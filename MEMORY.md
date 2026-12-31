@@ -640,3 +640,8 @@ reinstates the collapse at the edge.
 
 Adding a variant is breaking for downstream exhaustive `match`, hence
 `0.1.0` → `0.2.0` rather than a patch.
+
+- 2026-12-31: cargo-deny posture — the lock drifts against the advisory
+  DB whenever CI sleeps; a fresh run after ~12 weeks found 27 error
+  findings. Healed same-day (lock update + rumqttc 0.25 + 3 unmaintained
+  waivers). Standing lesson: deny is only as current as the last CI run.
