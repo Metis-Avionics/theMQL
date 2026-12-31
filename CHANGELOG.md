@@ -5,6 +5,16 @@ Update after every turn (see `MEMORY.md` standing rules).
 
 ## [Unreleased]
 
+### 2026-12-31 — cargo-deny heal (CI remediation, stacked on PR #16's branch)
+
+- Full semver-compatible `Cargo.lock` update; `rumqttc` 0.24 -> 0.25
+  (removes the rustls 0.22 / tokio-rustls 0.25 line and its three
+  advisories). `cargo deny check` red -> green: 27 error findings to 0,
+  with three new unmaintained waivers (chrono, chrono-tz,
+  unsafe-libyaml — no safe upgrade exists; unblock conditions recorded
+  in `deny.toml`). The four rustls-webpki 0.102 waivers stand: rumqttc
+  0.25.1 still pins webpki ^0.102 directly.
+
 ### 2026-09-30 — Breaking: `ErrorCode` gains `NotFound`, `AuthorizationError`, `Conflict`
 
 `themql-core` `ErrorCode` goes from 6 variants to 9. Each addition separates

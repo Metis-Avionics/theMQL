@@ -335,3 +335,27 @@ BUG-0004 — because `format!` and `f64::sqrt` need explicit `alloc` imports and
 trait in scope under `no_std`, and `themql-gnc` was missing the `num-traits`
 dependency outright. Those are production `health_check` paths, so the artifact
 could not be produced. The rules are now written down in `MEMORY.md`.
+
+## Advisory posture (2026-12-31) — CI remediation heal
+
+The `cargo deny` job on PR #16's branch failed (run 52698184853) — the
+first fresh CI run in ~12 weeks, against a moved advisory DB. Reproduced
+locally on the branch: 27 error findings (vulnerability / unsound /
+unmaintained) in the locked graph. Heal, in the `fix/ci-deny-heal-2026-12-31`
+change stacked on PR #16's branch:
+
+- Semver-compatible `cargo update`: 27 -> 6 findings.
+- `rumqttc` 0.24 -> 0.25 (workspace dep): removes the rustls 0.22.4 /
+  tokio-rustls 0.25.0 line (RUSTSEC-2026-0346, -0349, -0382). rumqttc
+  0.25.1 still pins `rustls-webpki ^0.102` directly, so 0.102.8 remains
+  locked and the four webpki waivers above still apply — the rationale
+  script confirms all unblock conditions are still unmet.
+- Three new waivers, all unmaintained with no safe upgrade in existence,
+  each upstream-bound with an unblock condition in `deny.toml`:
+  RUSTSEC-2026-0543 (chrono, via better-auth/polars), RUSTSEC-2026-0555
+  (chrono-tz, via polars-arrow), RUSTSEC-2024-0449 (unsafe-libyaml, via
+  serde_yaml via better-auth).
+
+Result: `cargo deny check` passes (local advisory DB dated 2026-12-10;
+CI's live DB is the held-out run). `cargo check -p themql-mqtt
+-p themql-desktop` is the compile gate for the rumqttc bump.

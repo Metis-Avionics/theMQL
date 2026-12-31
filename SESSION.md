@@ -4,6 +4,16 @@ Current session state. Update at the end of every turn (see `MEMORY.md`
 standing rules). When a session ends, fold the in-flight items into
 `HANDOVER.md`.
 
+## Session (2026-12-31 — CI remediation lane)
+
+- Date: 2026-12-31
+- Mode: remediation (survey + fix; nothing merged)
+- Agent: E57 CI remediation lane (+ 3 survey subagents, see AGENTS_SYNC.md)
+- Branch: fix/ci-deny-heal-2026-12-31, stacked on ci/dependabot-split-2026-12-30 (PR #16)
+- Work: reproduced PR #16's cargo-deny failure (27 error findings),
+  healed the lock (see CHANGELOG/SECURITY), deny green locally against
+  the 2026-12-10 advisory DB; CI's live-DB run is the held-out check.
+
 ## Current session (2026-09-14 — crates.io publish)
 
 - Date: 2026-09-14

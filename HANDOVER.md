@@ -4,6 +4,16 @@ Handover notes for the next agent/session. Fold in-flight items from
 `SESSION.md` here when a session ends. Update after every turn (see
 `MEMORY.md` standing rules).
 
+## Handover from: CI remediation lane, 2026-12-31
+
+- PR #16's cargo-deny failure is reproduced, root-caused (advisory drift
+  against a 12-week-stale lock) and healed on the stacked branch
+  fix/ci-deny-heal-2026-12-31: deny green locally (DB 2026-12-10).
+  Held-out: the branch's next CI run against the live advisory DB.
+- Three unmaintained waivers (chrono, chrono-tz, unsafe-libyaml) are
+  upstream-bound; unblock conditions are in deny.toml and re-checked by
+  scripts/check-advisory-rationales.sh (run 2026-12-31: all current).
+
 ## Handover from: opencode-glm, 2026-10-07 (COMPLETE: all 20 crates live at 0.2.0)
 
 ### Final state
